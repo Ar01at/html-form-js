@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Form</title>
+</head>
+
+<body>
+
+<form onsubmit="return test()">
+
+    <input type="text" id="user_name" placeholder="Your name"><br><br>
+
+    <input type="email" id="user_email" placeholder="Your email"><br><br>
+
+    <input type="text" id="user_phone" placeholder="Your phone number"><br><br>
+
+    <input type="date" id="user_dob"><br><br>
+
+    <button type="submit">Click</button>
+
+</form>
+
+<script>
+function test() {
+
+    let name = document.getElementById("user_name").value.trim();
+    let email = document.getElementById("user_email").value.trim();
+    let phone = document.getElementById("user_phone").value.trim();
+    let dob = document.getElementById("user_dob").value;
+
+    if (name === "") {
+        alert("Please enter your name");
+        return false;
+    }
+
+    if (email === "") {
+        alert("Please enter your email");
+        return false;
+    }
+
+    if (phone === "") {
+        alert("Please enter your phone number");
+        return false;
+    }
+
+    
+    let phonePattern = /^[0-9]{7,15}$/;
+    if (!phonePattern.test(phone)) {
+        alert("Enter a valid phone number (7-15 digits)");
+        return false;
+    }
+
+    if (dob === "") {
+        alert("Please select your date of birth");
+        return false;
+    }
+
+    alert("Thank you!");
+    return false; 
+}
+</script>
+
+</body>
+</html>
